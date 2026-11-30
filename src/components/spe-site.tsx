@@ -21,6 +21,7 @@ import {
   Microscope,
   Newspaper,
   Phone,
+  Play,
   Search,
   Settings2,
   ShieldCheck,
@@ -34,7 +35,134 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import logoAsset from "@/assets/spe-ucan-logo.png.asset.json";
 import offshoreImage from "@/assets/spe-offshore-platform.jpg";
+import audienceImage from "@/assets/spe-event-audience.jpg.asset.json";
+import interviewImage from "@/assets/spe-community-interview.jpg.asset.json";
+import eveningImage from "@/assets/spe-community-evening.jpg.asset.json";
+import technicalSessionImage from "@/assets/spe-technical-session.jpg.asset.json";
+import chapterMembersImage from "@/assets/spe-chapter-members.jpg.asset.json";
+import chapterGatheringImage from "@/assets/spe-chapter-gathering.jpg.asset.json";
+import chapterLeadershipImage from "@/assets/spe-chapter-leadership.jpg.asset.json";
+import operationsVisitImage from "@/assets/spe-operations-visit.jpg.asset.json";
+import rodaCoverImage from "@/assets/roda-dos-engenheiros-cover.jpg.asset.json";
+import rodaVideo from "@/assets/roda-dos-engenheiros.mp4.asset.json";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { pageContent, type PageKey } from "@/lib/spe-site-metadata";
+
+const rodaNewsTitle =
+  "RODA DOS ENGENHEIROS | À CONVERSA COM O ENG. EDLÁSIO DE VASCONCELOS";
+const rodaNewsQuestion =
+  "O que podemos aprender com quem já percorreu parte do caminho que estamos a começar a construir? E que conselhos podem fazer a diferença para quem ainda está a construir o seu caminho?";
+const rodaNewsSummary =
+  "Na 1.ª edição da Roda dos Engenheiros, o Eng. Edlásio de Vasconcelos partilhou experiências do seu percurso académico e profissional e perspectivas sobre o mundo profissional.";
+const rodaNewsCategory = "Notícias institucionais";
+
+type GalleryEntry =
+  | {
+      id: string;
+      kind: "image";
+      title: string;
+      description: string;
+      image: string;
+      width: number;
+      height: number;
+    }
+  | {
+      id: string;
+      kind: "video";
+      title: string;
+      description: string;
+      image: string;
+      video: string;
+    };
+
+const galleryEntries: GalleryEntry[] = [
+  {
+    id: "audience",
+    kind: "image",
+    title: "Público num auditório",
+    description: "Participantes sentados num auditório com cadeiras vermelhas.",
+    image: audienceImage.url,
+    width: 1920,
+    height: 1280,
+  },
+  {
+    id: "interview",
+    kind: "image",
+    title: "Conversa num espaço académico",
+    description: "Uma estudante conversa com um profissional junto a uma exposição.",
+    image: interviewImage.url,
+    width: 1920,
+    height: 1280,
+  },
+  {
+    id: "community-evening",
+    kind: "image",
+    title: "Encontro profissional",
+    description: "Duas pessoas reunidas num encontro profissional.",
+    image: eveningImage.url,
+    width: 1200,
+    height: 1600,
+  },
+  {
+    id: "technical-session",
+    kind: "image",
+    title: "Sessão técnica num auditório",
+    description: "Participantes reunidos diante do ecrã de uma sessão técnica da SPE.",
+    image: technicalSessionImage.url,
+    width: 1600,
+    height: 1200,
+  },
+  {
+    id: "chapter-members",
+    kind: "image",
+    title: "Membros do Student Chapter",
+    description: "Quatro membros do Student Chapter posam juntos num espaço interior.",
+    image: chapterMembersImage.url,
+    width: 1200,
+    height: 1600,
+  },
+  {
+    id: "chapter-gathering",
+    kind: "image",
+    title: "Membros reunidos",
+    description: "Um grupo de membros da comunidade SPE UCAN reunido num espaço interior.",
+    image: chapterGatheringImage.url,
+    width: 1600,
+    height: 1200,
+  },
+  {
+    id: "chapter-leadership",
+    kind: "image",
+    title: "Membros da comunidade SPE UCAN",
+    description: "Três membros da comunidade SPE UCAN posam juntos.",
+    image: chapterLeadershipImage.url,
+    width: 1200,
+    height: 1600,
+  },
+  {
+    id: "operations-context",
+    kind: "image",
+    title: "Grupo junto a um painel de operações",
+    description: "Um grupo posa junto a um painel de operações e ao logótipo ExxonMobil.",
+    image: operationsVisitImage.url,
+    width: 1599,
+    height: 972,
+  },
+  {
+    id: "roda-video",
+    kind: "video",
+    title: "Roda dos Engenheiros",
+    description: "Vídeo da conversa da Roda dos Engenheiros com o Eng. Edlásio de Vasconcelos.",
+    image: rodaCoverImage.url,
+    video: rodaVideo.url,
+  },
+];
 
 const navItems = [
   { label: "Início", href: "/" },
